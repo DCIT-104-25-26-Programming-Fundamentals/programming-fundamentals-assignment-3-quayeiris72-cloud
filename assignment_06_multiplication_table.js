@@ -60,3 +60,60 @@
 // =============================================================================
 
 
+const readlineSync = require('readline-sync');
+
+/**
+ * @param {number} num 
+ */
+function printSingleTable(num) {
+    console.log(`\nMultiplication Table for ${num}:`);
+    for (let i = 1; i <= 12; i++) {
+        const product = num * i;
+        const formattedMultiplier = String(i).padStart(2, ' ');
+        const formattedProduct = String(product).padStart(3, ' ');
+        console.log(`${num}  x  ${formattedMultiplier} =  ${formattedProduct}`);
+    }
+}
+
+/**
+ * @param {number} n 
+ */
+function printTablesUpTo(n) {
+    for (let i = 1; i <= n; i++) {
+        printSingleTable(i);
+        if (i < n) {
+            console.log('---------------------------');
+        }
+    }
+}
+
+function main() {
+    console.log('====================================================');
+    console.log('PART A: Single Multiplication Table');
+    console.log('====================================================');
+    
+    const num = readlineSync.questionInt('Enter a number: ');
+
+    if (num <= 0) {
+        console.log('Error: Please enter a positive integer greater than 0.');
+        return;
+    }
+
+    printSingleTable(num);
+
+    console.log('\n====================================================');
+    console.log('PART B: Tables from 1 to N');
+    console.log('====================================================');
+
+    const n = readlineSync.questionInt('Enter N to generate tables from 1 to N: ');
+
+    if (n <= 0) {
+        console.log('Error: Please enter a positive integer greater than 0.');
+        return;
+    }
+
+    printTablesUpTo(n);
+}
+
+main();
+
