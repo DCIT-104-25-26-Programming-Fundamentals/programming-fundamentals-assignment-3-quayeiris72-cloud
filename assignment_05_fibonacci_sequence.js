@@ -54,4 +54,74 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+/**
+ * @param {number} n 
+ * @returns {number[]} 
+ */
+function generateFibonacci(n) {
+    if (n === 1) return [0];
+    
+    const sequence = [0, 1];
+    for (let i = 2; i < n; i++) {
+        sequence.push(sequence[i - 1] + sequence[i - 2]);
+    }
+    return sequence;
+}
+
+/**
+ * @param {number} num 
+ * @returns {boolean} 
+ */
+function isFibonacci(num) {
+    if (num < 0) return false;
+    if (num === 0 || num === 1) return true;
+
+    let a = 0;
+    let b = 1;
+    let next = a + b;
+
+    while (next <= num) {
+        if (next === num) {
+            return true;
+        }
+        a = b;
+        b = next;
+        next = a + b;
+    }
+
+    return false;
+}
+
+
+function main() {
+    console.log('====================================================');
+    console.log('PART A: Print First N Fibonacci Terms');
+    console.log('====================================================');
+    
+    const n = readlineSync.questionInt('How many terms? ');
+
+    if (n <= 0) {
+        console.log('Error: Please enter a positive integer greater than 0.');
+    } else {
+        const sequence = generateFibonacci(n);
+        console.log(`Fibonacci sequence: ${sequence.join(' ')}`);
+    }
+
+    console.log('\n====================================================');
+    console.log('PART B: Check Fibonacci Number');
+    console.log('====================================================');
+
+    const checkNum = readlineSync.questionInt('Enter a number to check: ');
+
+    if (checkNum < 0) {
+        console.log('Error: Please enter a non-negative number.');
+    } else if (isFibonacci(checkNum)) {
+        console.log(`${checkNum} is a Fibonacci number.`);
+    } else {
+        console.log(`${checkNum} is NOT a Fibonacci number.`);
+    }
+}
+
+main();
